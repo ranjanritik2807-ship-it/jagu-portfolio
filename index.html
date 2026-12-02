@@ -71,10 +71,10 @@
       <div class="container hero-layout">
         <div class="hero-copy">
           <h1 class="hero-title">
-            Interiors designed for learning and working.
+            School, university and workplace interiors in Bengaluru.
           </h1>
           <p class="hero-lead">
-            Interiors for schools, universities and workplaces across Bengaluru.
+            We plan the layout, design the furniture and manage installation.
           </p>
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">Explore our work</a>
@@ -83,18 +83,15 @@
         </div>
 
         <figure class="hero-plate">
-          <div class="hero-plate-frame" id="hero-plate-trigger" role="button" tabindex="0" aria-label="View Presidency University case study">
+          <div class="hero-plate-frame" id="hero-plate-trigger">
             <img
               src="assets/projects/presidency-uni-hero.jpg"
-              alt="Presidency University wood-laminate storage and frosted glass corridor executed by JK Interiors"
+              alt="Presidency University wood joinery and geometric frosted-glass partition executed by JK Interiors"
               fetchpriority="high"
             />
           </div>
           <figcaption class="plate-caption">
-            <div class="plate-caption-meta">
-              <span>Presidency University · Yelahanka, Bengaluru</span>
-              <span>E, F &amp; L Blocks · Faculty Cabins &amp; Classrooms</span>
-            </div>
+            <span>Presidency University, Bengaluru · Faculty cabin wing</span>
             <button type="button" class="link-underlined hero-case-link" id="hero-open-case">
               View case study →
             </button>
@@ -103,31 +100,16 @@
       </div>
     </section>
 
-    <!-- SELECTED COMPLETED WORK -->
-    <section class="section" id="work" aria-labelledby="work-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <h2 id="work-heading">Selected work</h2>
-            <p class="section-intro">
-              Four completed campuses across Bengaluru. Select any project to examine executed site photographs alongside AutoCAD floor plans and joinery drawings.
-            </p>
-          </div>
-
-          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter projects by sector"></div>
-        </div>
-
-        <div class="editorial-projects" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- FEATURED DETAILED CASE STUDY -->
+    <!-- FEATURED DETAILED CASE STUDY (DIRECTLY BELOW HERO) -->
     <section class="section section-tinted" id="case-study" aria-labelledby="case-study-heading">
       <div class="container">
         <div class="case-header">
           <div>
             <span class="meta-line">Featured Case Study · Yelahanka, Bengaluru</span>
-            <h2 id="case-study-heading">Presidency University — 4,200 sft Staff Cabin Wing &amp; Academic Blocks</h2>
+            <h2 id="case-study-heading">Presidency University — 4,200 sft Staff Cabin Wing</h2>
+            <p class="case-decision">
+              Organising 25+ individual professor cabins across a single 4,200 sft floor plate with frosted glass partitions preserves natural daylight and clear corridor circulation.
+            </p>
           </div>
           <button type="button" class="link-underlined" id="featured-open-modal">
             Inspect all 8 drawings &amp; photos →
@@ -135,27 +117,28 @@
         </div>
 
         <div class="case-controls">
-          <div class="case-switch" role="group" aria-label="Switch between finished space photo and AutoCAD floor plan">
-            <button type="button" class="case-switch-btn active" id="case-btn-photo" aria-pressed="true">Finished space</button>
-            <button type="button" class="case-switch-btn" id="case-btn-plan" aria-pressed="false">Floor plan</button>
+          <div class="case-switch" role="group" aria-label="Switch between AutoCAD floor plan and finished space photo">
+            <button type="button" class="case-switch-btn active" id="case-btn-plan" aria-pressed="true">Floor plan</button>
+            <button type="button" class="case-switch-btn" id="case-btn-photo" aria-pressed="false">Finished space</button>
           </div>
           <button type="button" class="link-underlined" id="case-enlarge-btn">
-            Enlarge view ↗
+            Enlarge floor plan ↗
           </button>
         </div>
 
         <figure class="case-stage-figure">
-          <div class="case-stage-frame" id="case-stage-trigger" role="button" tabindex="0" aria-label="Enlarge Presidency University view in dialog">
+          <div class="case-stage-frame" id="case-stage-trigger">
             <img
               id="case-stage-img"
-              src="assets/projects/presidency-uni-staffcabin-photo.jpg"
-              alt="Presidency University 4,200 sft Staff Cabin Wing frosted glass corridor"
+              src="assets/projects/presidency-uni-staffcabin-cad.jpg"
+              alt="AutoCAD floor plan for Presidency University 4,200 sft Staff Cabin Wing for 25+ professors"
+              class="is-cad"
               loading="lazy"
             />
           </div>
           <figcaption class="plate-caption">
-            <span id="case-caption-title">Executed Corridor · 4,200 sft Staff Cabin Wing</span>
-            <span id="case-caption-sub">Frosted toughened glass &amp; full-height laminate joinery</span>
+            <span id="case-caption-title">AutoCAD Layout · 25+ Professor Cabins</span>
+            <span id="case-caption-sub">Single-floor zoning &amp; circulation plan (4,200 sft)</span>
           </figcaption>
         </figure>
 
@@ -179,6 +162,24 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SELECTED COMPLETED WORK -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <h2 id="work-heading">Selected work</h2>
+            <p class="section-intro">
+              Four completed campuses across Bengaluru. Select any project to examine executed site photographs alongside AutoCAD floor plans and joinery drawings.
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter projects by sector"></div>
+        </div>
+
+        <div class="editorial-projects" id="projects-grid"></div>
       </div>
     </section>
 
@@ -237,40 +238,32 @@
       </div>
     </section>
 
-    <!-- STUDIO, FOUNDER & VERIFIED CREDIBILITY -->
+    <!-- STUDIO & LEADERSHIP -->
     <section class="section section-tinted" id="studio" aria-labelledby="studio-heading">
-      <div class="container studio-grid">
+      <div class="container studio-layout">
         <div class="studio-story">
           <span class="meta-line">Studio · Electronic City, Bengaluru</span>
           <h2 id="studio-heading">Led by Jagdish K Bhadrecha</h2>
           <p class="studio-lead">
-            JK Interiors is an Electronic City-based interior design and turnkey execution practice focused on educational campuses and administrative workplaces.
+            JK Interiors handles campus and workplace commissions directly—from initial AutoCAD layouts and custom furniture detailing through material production, site coordination, and final installation.
           </p>
           <p class="body-copy">
-            Jagdish leads every commission directly—combining 3D &amp; AutoCAD space planning with on-site team management and clear client communication. Clients work with one accountable point of contact from early layout revisions through final inspection.
+            Jagdish leads every project as a single accountable point of contact, managing 3D &amp; CAD design, client communication, and on-site installation teams across Bengaluru.
           </p>
-
-          <dl class="studio-meta-list">
-            <div>
-              <dt>Bengaluru regions served</dt>
-              <dd>Electronic City, Yelahanka, Sarjapura, Banashankari, JP Nagar</dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>
-                <ul class="edu-list" id="edu-list"></ul>
-              </dd>
-            </div>
-          </dl>
         </div>
 
-        <div class="studio-roster">
-          <h3>Delivered campuses &amp; verified scale</h3>
-          <p class="roster-note">
-            Every figure below comes directly from completed project documentation.
-          </p>
-          <ul class="roster-list" id="credibility-roster"></ul>
-        </div>
+        <dl class="studio-meta-list">
+          <div>
+            <dt>Bengaluru regions served</dt>
+            <dd>Electronic City, Yelahanka, Sarjapura, Banashankari, JP Nagar</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>
+              <ul class="edu-list" id="edu-list"></ul>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 

@@ -43,7 +43,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/presidency-uni-fblock-photo.jpg",
       heroCad: "assets/projects/presidency-uni-eblock-cad.jpg",
       summary:
-        "Executive Dean suites, a single-floor faculty wing, and stepped lecture halls across three academic blocks.",
+        "Executive Dean suites and a 25+ cabin faculty wing.",
       spaces: [
         "E Block — Workstations, Associate Dean & Discussion Room (2 Months)",
         "F Block — Dean of Engineering Suite & 1st/2nd Floor Cabins (2 Months)",
@@ -108,7 +108,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/gig-computer-lab.jpg",
       heroCad: "assets/projects/gig-library-wide.jpg",
       summary:
-        "Custom K-12 learning spaces including multi-height Art Room tables, Math & Computer Labs, Library, and smart classrooms.",
+        "Custom-height Art Room tables, Math & Computer Labs, and smart classrooms.",
       spaces: [
         "Art Room — Custom-height tables for short and tall students",
         "Math Lab — Interactive orange fraction cubes & geometric accent walls",
@@ -163,7 +163,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/presidency-school-principal.jpg",
       heroCad: "assets/projects/presidency-school-staffroom-cad.jpg",
       summary:
-        "Full school fit-out with grade-calibrated classrooms, a 4-row Computer Lab, Principal Cabin, and Staffroom.",
+        "Desks sized for different age groups.",
       spaces: [
         "Classrooms — Ergonomic bench sizing across Grades 1–2, 3–5 & 6–10",
         "Computer Lab — 4-row CAD layout & full hardware benching",
@@ -222,7 +222,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/presidency-jr-hero.jpg",
       heroCad: "assets/projects/presidency-jr-reception.jpg",
       summary:
-        "Admissions and administrative block with frameless glass counseling rooms, illuminated wood soffits, and reception lounge.",
+        "Frameless glass counseling rooms and illuminated wood soffits.",
       spaces: [
         "Admissions & Counseling — Frameless glass meeting enclosure",
         "Reception Area — Wood-laminate bulkhead with recessed lighting",

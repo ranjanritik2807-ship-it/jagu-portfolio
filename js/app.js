@@ -7,7 +7,7 @@
     lastFocused: null,
     activeProject: null,
     activeGalleryIndex: 0,
-    featuredMode: "photo"
+    featuredMode: "plan"
   };
 
   let toastTimer = null;
@@ -91,14 +91,12 @@
       entry.className = `project-entry ${variant}`;
 
       entry.innerHTML = `
-        <div class="project-visual" role="button" tabindex="0" aria-label="View ${proj.title} project">
+        <div class="project-visual">
           <img src="${proj.heroPhoto}" alt="${proj.title}, ${proj.location} interior executed by JK Interiors" loading="lazy" />
         </div>
         <div class="project-content">
-          <div class="project-kicker">${proj.number} · ${proj.categoryLabel} · ${proj.location}</div>
-          <h3 class="project-title">
-            <button type="button" class="project-title-btn">${proj.title}</button>
-          </h3>
+          <div class="project-kicker">${proj.number} · ${proj.location}</div>
+          <h3 class="project-title">${proj.title}</h3>
           <p class="project-summary">${proj.summary}</p>
           <div class="project-actions">
             <button type="button" class="link-underlined project-view-btn">
@@ -109,17 +107,11 @@
       `;
 
       const visual = entry.querySelector(".project-visual");
-      const titleBtn = entry.querySelector(".project-title-btn");
+      const titleEl = entry.querySelector(".project-title");
       const viewBtn = entry.querySelector(".project-view-btn");
 
-      visual.addEventListener("click", () => openProjectModal(proj, 0, visual));
-      visual.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openProjectModal(proj, 0, visual);
-        }
-      });
-      titleBtn.addEventListener("click", () => openProjectModal(proj, 0, titleBtn));
+      visual.addEventListener("click", () => openProjectModal(proj, 0, viewBtn));
+      titleEl.addEventListener("click", () => openProjectModal(proj, 0, viewBtn));
       viewBtn.addEventListener("click", () => openProjectModal(proj, 0, viewBtn));
 
       grid.appendChild(entry);
@@ -138,21 +130,23 @@
     const openAllBtn = document.getElementById("featured-open-modal");
 
     const views = {
-      photo: {
-        src: "assets/projects/presidency-uni-staffcabin-photo.jpg",
-        alt: "Presidency University 4,200 sft Staff Cabin Wing frosted glass corridor",
-        title: "Executed Corridor · 4,200 sft Staff Cabin Wing",
-        sub: "Frosted toughened glass & full-height laminate joinery",
-        isCad: false,
-        galleryIndex: 5
-      },
       plan: {
         src: "assets/projects/presidency-uni-staffcabin-cad.jpg",
         alt: "AutoCAD floor plan for Presidency University 4,200 sft Staff Cabin Wing for 25+ professors",
         title: "AutoCAD Layout · 25+ Professor Cabins",
         sub: "Single-floor zoning & circulation plan (4,200 sft)",
+        enlargeLabel: "Enlarge floor plan ↗",
         isCad: true,
         galleryIndex: 6
+      },
+      photo: {
+        src: "assets/projects/presidency-uni-staffcabin-photo.jpg",
+        alt: "Presidency University 4,200 sft Staff Cabin Wing frosted glass corridor",
+        title: "Executed Corridor · 4,200 sft Staff Cabin Wing",
+        sub: "Frosted toughened glass & full-height laminate joinery",
+        enlargeLabel: "Enlarge finished space ↗",
+        isCad: false,
+        galleryIndex: 5
       }
     };
 
@@ -174,6 +168,7 @@
       }
       if (captionTitle) captionTitle.textContent = v.title;
       if (captionSub) captionSub.textContent = v.sub;
+      if (enlargeBtn) enlargeBtn.textContent = v.enlargeLabel;
     }
 
     btnPhoto?.addEventListener("click", () => setFeaturedMode("photo"));
@@ -182,18 +177,12 @@
     const openFeaturedAtCurrent = (triggerEl) => {
       const proj = data.projects[0];
       if (!proj) return;
-      const idx = views[state.featuredMode]?.galleryIndex ?? 0;
+      const idx = views[state.featuredMode]?.galleryIndex ?? 6;
       openProjectModal(proj, idx, triggerEl);
     };
 
     enlargeBtn?.addEventListener("click", () => openFeaturedAtCurrent(enlargeBtn));
-    stageTrigger?.addEventListener("click", () => openFeaturedAtCurrent(stageTrigger));
-    stageTrigger?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openFeaturedAtCurrent(stageTrigger);
-      }
-    });
+    stageTrigger?.addEventListener("click", () => openFeaturedAtCurrent(enlargeBtn || stageTrigger));
     openAllBtn?.addEventListener("click", () => openProjectModal(data.projects[0], 0, openAllBtn));
   }
 
@@ -364,13 +353,7 @@
       if (data.projects[0]) openProjectModal(data.projects[0], 0, heroCaseBtn);
     });
     heroPlateTrigger?.addEventListener("click", () => {
-      if (data.projects[0]) openProjectModal(data.projects[0], 0, heroPlateTrigger);
-    });
-    heroPlateTrigger?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        if (data.projects[0]) openProjectModal(data.projects[0], 0, heroPlateTrigger);
-      }
+      if (data.projects[0]) openProjectModal(data.projects[0], 0, heroCaseBtn || heroPlateTrigger);
     });
 
     document.getElementById("close-project-modal")?.addEventListener("click", closeProjectModal);
@@ -455,6 +438,5 @@
   initFeaturedCaseStudy();
   renderBlueprints();
   renderEducation();
-  renderCredibilityRoster();
   initInteractions();
 })();
