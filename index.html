@@ -3,16 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F4EFE8" />
-  <title>JK Interiors — Institutional &amp; Commercial Interior Design | Bengaluru</title>
+  <meta name="theme-color" content="#F5F2EC" />
+  <title>JK Interiors — Institutional &amp; Workplace Architecture | Bengaluru</title>
   <meta
     name="description"
-    content="JK Interiors, led by Jagdish K Bhadrecha in Bengaluru. AutoCAD planning and turnkey interior execution for universities, K-12 schools, executive cabins, and admin blocks."
+    content="JK Interiors, led by Jagdish K Bhadrecha in Electronic City, Bengaluru. AutoCAD space planning, joinery detailing, and turnkey interior execution for universities, K-12 schools, and workplaces."
   />
+  <meta property="og:title" content="JK Interiors — Institutional &amp; Workplace Architecture | Bengaluru" />
+  <meta
+    property="og:description"
+    content="Interiors designed for learning and working. Universities, K-12 schools, and workplaces across Bengaluru—from AutoCAD drawings to final site handover."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/projects/presidency-uni-hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -20,256 +27,347 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- STICKY EDITORIAL HEADER -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="JK Interiors home">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <text x="20" y="25" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="700" fill="currentColor">JK</text>
-        </svg>
+        <span class="brand-monogram" aria-hidden="true">JK</span>
         <span class="brand-name">JK Interiors</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#process">CAD &amp; Process</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#work">Work</a>
+        <a href="#studio">Studio</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact" class="nav-contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="#contact" class="btn btn-primary btn-sm">Book Consultation</a>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#projects">Projects</a>
-        <a href="#process">CAD &amp; Process</a>
-        <a href="#about">About Studio</a>
+        <a href="#work">Work</a>
+        <a href="#studio">Studio</a>
+        <a href="#approach">Approach</a>
         <a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn-primary">Book Consultation</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- ARCHITECTURAL EDITORIAL HERO (LAYOUT 1 · WALNUT ESPRESSO & CREAM) -->
-    <section class="editorial-hero" id="hero" aria-label="Introduction and featured project">
-      <div class="container hero-grid">
+    <!-- PHOTOGRAPHY-LED ARCHITECTURAL HERO -->
+    <section class="editorial-hero" id="hero" aria-label="Introduction">
+      <div class="container hero-layout">
         <div class="hero-copy">
           <h1 class="hero-title">
-            Purpose-built educational &amp; institutional interiors across Bengaluru.
+            Interiors designed for learning and working.
           </h1>
           <p class="hero-lead">
-            Led by <strong>Jagdish K Bhadrecha</strong>, JK Interiors handles everything from AutoCAD floor plans and joinery elevations to turnkey site handover—delivering university blocks, executive dean suites, labs, libraries, and 4,500-seat classrooms on tight schedules.
+            Interiors for schools, universities and workplaces across Bengaluru.
           </p>
-
-          <div class="hero-metrics" id="hero-metrics"></div>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore 4 Campuses ↓</a>
-            <a href="#contact" class="btn btn-outline">Request Site Visit</a>
-            <button type="button" class="btn btn-outline" data-copy="jkinteriors.in@gmail.com" data-label="Email">
-              jkinteriors.in@gmail.com
-            </button>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore our work</a>
+            <a href="#contact" class="link-quiet">Discuss a project</a>
           </div>
         </div>
 
-        <aside class="hero-showcase" aria-label="Featured campus spotlight">
-          <div class="showcase-media">
+        <figure class="hero-plate">
+          <div class="hero-plate-frame" id="hero-plate-trigger" role="button" tabindex="0" aria-label="View Presidency University case study">
             <img
-              id="hero-showcase-img"
               src="assets/projects/presidency-uni-hero.jpg"
-              alt="Presidency University wood-laminate storage and frosted glass corridor by JK Interiors"
+              alt="Presidency University wood-laminate storage and frosted glass corridor executed by JK Interiors"
               fetchpriority="high"
             />
-            <div class="showcase-switch" role="group" aria-label="Switch between executed site photo and AutoCAD floor plan">
-              <button type="button" class="switch-btn active" id="hero-view-photo" aria-pressed="true">Site Photo</button>
-              <button type="button" class="switch-btn" id="hero-view-cad" aria-pressed="false">AutoCAD Plan</button>
-            </div>
           </div>
-
-          <div class="showcase-foot">
-            <div>
-              <div class="showcase-meta">01 · YELAHANKA, BENGALURU · 2 MONTHS</div>
-              <div class="showcase-title">Presidency University</div>
-              <p class="showcase-sub">E, F &amp; L Blocks · 4,200 sft Staff Cabins · 4,500+ Classrooms</p>
+          <figcaption class="plate-caption">
+            <div class="plate-caption-meta">
+              <span>Presidency University · Yelahanka, Bengaluru</span>
+              <span>E, F &amp; L Blocks · Faculty Cabins &amp; Classrooms</span>
             </div>
-            <button type="button" class="text-action" id="hero-open-case">
-              View Case Study →
+            <button type="button" class="link-underlined hero-case-link" id="hero-open-case">
+              View case study →
             </button>
-          </div>
-        </aside>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- PROJECTS ARCHIVE -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
+    <!-- SELECTED COMPLETED WORK -->
+    <section class="section" id="work" aria-labelledby="work-heading">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="projects-heading">Selected campus &amp; institutional work</h2>
-            <p class="section-desc">
-              Four major Bengaluru campuses delivered across universities, K-12 schools, and junior colleges. Click any campus to inspect executed photos and AutoCAD plans.
+        <div class="section-header">
+          <div class="section-header-copy">
+            <h2 id="work-heading">Selected work</h2>
+            <p class="section-intro">
+              Four completed campuses across Bengaluru. Select any project to examine executed site photographs alongside AutoCAD floor plans and joinery drawings.
             </p>
           </div>
 
-          <div class="filter-group" id="project-filters" role="tablist" aria-label="Filter projects by sector"></div>
+          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter projects by sector"></div>
         </div>
 
-        <div class="projects-grid" id="projects-grid"></div>
+        <div class="editorial-projects" id="projects-grid"></div>
       </div>
     </section>
 
-    <!-- CAD PLANS & EXECUTION PROCESS -->
-    <section class="section section-alt" id="process" aria-labelledby="process-heading">
+    <!-- FEATURED DETAILED CASE STUDY -->
+    <section class="section section-tinted" id="case-study" aria-labelledby="case-study-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="case-header">
           <div>
-            <h2 id="process-heading">From AutoCAD plans to site handover</h2>
-            <p class="section-desc">
-              Every project starts with dimensioned floor plans and joinery elevations so furniture sizing, circulation, and acoustic partitioning are resolved before fabrication begins.
+            <span class="meta-line">Featured Case Study · Yelahanka, Bengaluru</span>
+            <h2 id="case-study-heading">Presidency University — 4,200 sft Staff Cabin Wing &amp; Academic Blocks</h2>
+          </div>
+          <button type="button" class="link-underlined" id="featured-open-modal">
+            Inspect all 8 drawings &amp; photos →
+          </button>
+        </div>
+
+        <div class="case-controls">
+          <div class="case-switch" role="group" aria-label="Switch between finished space photo and AutoCAD floor plan">
+            <button type="button" class="case-switch-btn active" id="case-btn-photo" aria-pressed="true">Finished space</button>
+            <button type="button" class="case-switch-btn" id="case-btn-plan" aria-pressed="false">Floor plan</button>
+          </div>
+          <button type="button" class="link-underlined" id="case-enlarge-btn">
+            Enlarge view ↗
+          </button>
+        </div>
+
+        <figure class="case-stage-figure">
+          <div class="case-stage-frame" id="case-stage-trigger" role="button" tabindex="0" aria-label="Enlarge Presidency University view in dialog">
+            <img
+              id="case-stage-img"
+              src="assets/projects/presidency-uni-staffcabin-photo.jpg"
+              alt="Presidency University 4,200 sft Staff Cabin Wing frosted glass corridor"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="plate-caption">
+            <span id="case-caption-title">Executed Corridor · 4,200 sft Staff Cabin Wing</span>
+            <span id="case-caption-sub">Frosted toughened glass &amp; full-height laminate joinery</span>
+          </figcaption>
+        </figure>
+
+        <div class="case-facts">
+          <div class="case-fact">
+            <h3>Requirements &amp; challenge</h3>
+            <p>
+              Accommodate 25+ individual professor cabins within a single 4,200 sft floor plate while preserving clear corridor circulation, acoustic privacy, and consistent daylight across E, F, and L Blocks.
+            </p>
+          </div>
+          <div class="case-fact">
+            <h3>Design &amp; materials</h3>
+            <p>
+              Modular frosted toughened glass partitions paired with matte wood-grain laminates, recessed POP ceiling channels, built-in overhead storage, and custom executive meeting tables for Dean suites.
+            </p>
+          </div>
+          <div class="case-fact">
+            <h3>Execution &amp; outcome</h3>
+            <p>
+              Delivered across parallel schedules: 20 days for the 1,200 sft L Block Management &amp; Commerce suite, 2 months for E/F Blocks and Staff Cabins, and 2 months 18 days for ~4,500 classroom seats.
             </p>
           </div>
         </div>
-
-        <div class="process-steps">
-          <article class="process-step">
-            <span class="step-num">01</span>
-            <h3>AutoCAD Zoning &amp; Elevations</h3>
-            <p>
-              Space-planned layouts (`3700 × 8500 mm` staffrooms, 25+ professor cabin corridors, dean suites) and elevation callouts down to 1" tabletops and overhead&nbsp;storage.
-            </p>
-          </article>
-
-          <article class="process-step">
-            <span class="step-num">02</span>
-            <h3>Age &amp; Ergonomic Calibration</h3>
-            <p>
-              Custom furniture heights for Grades 1–2, 3–5, and 6–10 classrooms, Art Room multi-height tables, and durable laminate + toughened glass finishes.
-            </p>
-          </article>
-
-          <article class="process-step">
-            <span class="step-num">03</span>
-            <h3>On-Schedule Campus Delivery</h3>
-            <p>
-              Coordinated team execution delivering complex multi-floor scopes—from 20-day L Block offices to 4,500-seat classroom turnkeys—within 2 to 2.5 months.
-            </p>
-          </article>
-        </div>
-
-        <div class="blueprints-grid" id="blueprints-grid"></div>
       </div>
     </section>
 
-    <!-- ABOUT & EDUCATION -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-bio">
-          <h2 id="about-heading">About Jagdish K Bhadrecha</h2>
-          <p class="about-lead">
-            Founder &amp; Interior Design Leader at JK Interiors, based in Electronic City, Bengaluru.
+    <!-- DESIGN AND EXECUTION APPROACH -->
+    <section class="section" id="approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="approach-top">
+          <div>
+            <h2 id="approach-heading">From first measurement to handover</h2>
+          </div>
+          <p class="section-intro">
+            Institutional interiors leave little margin for on-site guesswork. Every classroom, lab, and faculty wing is resolved in dimensioned AutoCAD drawings before fabrication begins, keeping site work predictable around academic calendars.
+          </p>
+        </div>
+
+        <ol class="approach-stages">
+          <li class="approach-stage">
+            <span class="stage-index">01</span>
+            <div>
+              <h3>Understanding the space</h3>
+              <p>
+                Site measurements, headcount requirements, circulation bottlenecks, and acoustic needs—whether planning 25+ faculty cabins or sizing desks for Grades 1–2, 3–5, and 6–10.
+              </p>
+            </div>
+          </li>
+          <li class="approach-stage">
+            <span class="stage-index">02</span>
+            <div>
+              <h3>Planning and design</h3>
+              <p>
+                Dimensioned AutoCAD floor plans and joinery elevations (such as 3700 × 8500 mm staffroom elevations A &amp; B) specifying 1" tabletops, pedestal units, and storage clearances.
+              </p>
+            </div>
+          </li>
+          <li class="approach-stage">
+            <span class="stage-index">03</span>
+            <div>
+              <h3>Materials and production</h3>
+              <p>
+                Furniture designed around the people who use it: durable commercial laminates, toughened glass partitions, dark walnut executive desks, and multi-height art &amp; math lab tables.
+              </p>
+            </div>
+          </li>
+          <li class="approach-stage">
+            <span class="stage-index">04</span>
+            <div>
+              <h3>Installation and handover</h3>
+              <p>
+                Planned around your academic calendar. Coordinated site teams execute POP ceilings, partitions, cabinetry, and seating within 20-day to 2.5-month windows.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="drawings-strip" id="blueprints-grid"></div>
+      </div>
+    </section>
+
+    <!-- STUDIO, FOUNDER & VERIFIED CREDIBILITY -->
+    <section class="section section-tinted" id="studio" aria-labelledby="studio-heading">
+      <div class="container studio-grid">
+        <div class="studio-story">
+          <span class="meta-line">Studio · Electronic City, Bengaluru</span>
+          <h2 id="studio-heading">Led by Jagdish K Bhadrecha</h2>
+          <p class="studio-lead">
+            JK Interiors is an Electronic City-based interior design and turnkey execution practice focused on educational campuses and administrative workplaces.
           </p>
           <p class="body-copy">
-            Focused on team management, strategic space planning, clear client communication, and 3D &amp; CAD design—leading multi-floor institutional projects from initial concept through final handover with precision and accountability.
+            Jagdish leads every commission directly—combining 3D &amp; AutoCAD space planning with on-site team management and clear client communication. Clients work with one accountable point of contact from early layout revisions through final inspection.
           </p>
-          <div class="service-areas">
-            <span class="area-pill">Electronic City</span>
-            <span class="area-pill">Yelahanka</span>
-            <span class="area-pill">Sarjapura</span>
-            <span class="area-pill">Banashankari</span>
-            <span class="area-pill">JP Nagar</span>
-          </div>
+
+          <dl class="studio-meta-list">
+            <div>
+              <dt>Bengaluru regions served</dt>
+              <dd>Electronic City, Yelahanka, Sarjapura, Banashankari, JP Nagar</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>
+                <ul class="edu-list" id="edu-list"></ul>
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="about-edu">
-          <h3>Education &amp; Credentials</h3>
-          <ul class="edu-list" id="edu-list"></ul>
+        <div class="studio-roster">
+          <h3>Delivered campuses &amp; verified scale</h3>
+          <p class="roster-note">
+            Every figure below comes directly from completed project documentation.
+          </p>
+          <ul class="roster-list" id="credibility-roster"></ul>
         </div>
       </div>
     </section>
 
-    <!-- CONSULTATION & CONTACT -->
-    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <h2 id="contact-heading">Discuss a campus or commercial interior project</h2>
-          <p class="section-desc">
-            Share your space type, approximate square footage, and timeline to prepare a direct inquiry brief or schedule a Bengaluru&nbsp;site&nbsp;visit.
+    <!-- PROJECT INQUIRY & CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <h2 id="contact-heading">Have a space in mind? Let's discuss your project.</h2>
+          <p class="section-intro">
+            Share a brief outline of your campus, school, or office space. We respond directly to arrange a Bengaluru site walkthrough and layout discussion.
           </p>
 
           <div class="contact-channels">
-            <button type="button" class="channel-row" data-copy="jkinteriors.in@gmail.com" data-label="Email">
+            <div class="channel-item">
               <span class="channel-label">Email</span>
-              <span class="channel-value">jkinteriors.in@gmail.com</span>
-              <span class="channel-action">Copy</span>
-            </button>
+              <div class="channel-right">
+                <a href="mailto:jkinteriors.in@gmail.com" class="channel-link">jkinteriors.in@gmail.com</a>
+                <button type="button" class="copy-inline" data-copy="jkinteriors.in@gmail.com" data-label="Email">Copy</button>
+              </div>
+            </div>
 
-            <button type="button" class="channel-row" data-copy="+918970178756" data-label="Phone">
+            <div class="channel-item">
               <span class="channel-label">Phone</span>
-              <span class="channel-value">+91 89701 78756</span>
-              <span class="channel-action">Copy</span>
-            </button>
+              <div class="channel-right">
+                <a href="tel:+918970178756" class="channel-link">+91 89701 78756</a>
+                <button type="button" class="copy-inline" data-copy="+918970178756" data-label="Phone">Copy</button>
+              </div>
+            </div>
 
-            <div class="channel-row channel-static">
+            <div class="channel-item">
               <span class="channel-label">Studio</span>
-              <span class="channel-value">Electronic City, Bengaluru</span>
-              <span class="channel-action">Karnataka</span>
+              <span class="channel-value">Electronic City, Bengaluru, Karnataka</span>
             </div>
           </div>
         </div>
 
-        <form class="inquiry-card" id="inquiry-form">
-          <h3>Project Brief Builder</h3>
-          <div class="form-row">
-            <label for="inq-type">Space Type</label>
+        <form class="inquiry-form" id="inquiry-form" novalidate>
+          <div class="form-grid-two">
+            <div class="form-field">
+              <label for="inq-name">Your name</label>
+              <input id="inq-name" name="name" type="text" autocomplete="name" placeholder="e.g. Rajesh Sharma" required />
+            </div>
+            <div class="form-field">
+              <label for="inq-org">Organisation / institution</label>
+              <input id="inq-org" name="organisation" type="text" autocomplete="organization" placeholder="e.g. Presidency Group" />
+            </div>
+          </div>
+
+          <div class="form-grid-two">
+            <div class="form-field">
+              <label for="inq-contact">Phone or email</label>
+              <input id="inq-contact" name="contact" type="text" placeholder="e.g. +91 98... or name@org.in" required />
+            </div>
+            <div class="form-field">
+              <label for="inq-location">Project location</label>
+              <input id="inq-location" name="location" type="text" placeholder="e.g. Yelahanka, Bengaluru" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inq-type">Project type</label>
             <select id="inq-type" name="type">
               <option value="University / College Block">University / College Block</option>
-              <option value="K-12 School (Classrooms / Labs / Library)">K-12 School (Classrooms / Labs / Library)</option>
-              <option value="Executive Cabins & Admin / Reception">Executive Cabins &amp; Admin / Reception</option>
-              <option value="Commercial Office Interior">Commercial Office Interior</option>
+              <option value="K-12 School (Classrooms, Labs, Library)">K-12 School (Classrooms, Labs, Library)</option>
+              <option value="Executive Cabins &amp; Admin / Reception">Executive Cabins &amp; Admin / Reception</option>
+              <option value="Commercial Workplace Interior">Commercial Workplace Interior</option>
             </select>
           </div>
 
-          <div class="form-two">
-            <div class="form-row">
-              <label for="inq-area">Approx. Area / Scale</label>
-              <input id="inq-area" type="text" placeholder="e.g. 4,200 sft or 12 rooms" />
-            </div>
-            <div class="form-row">
-              <label for="inq-timeline">Target Timeline</label>
-              <select id="inq-timeline" name="timeline">
-                <option value="1 – 2 Months">1 – 2 Months</option>
-                <option value="2 – 3 Months">2 – 3 Months</option>
-                <option value="Flexible / Planning Phase">Flexible / Planning Phase</option>
-              </select>
-            </div>
+          <div class="form-field">
+            <label for="inq-notes">Brief project requirements</label>
+            <textarea id="inq-notes" name="notes" rows="3" placeholder="Tell us about the rooms, seating capacity, or drawings needed."></textarea>
           </div>
 
-          <div class="form-row">
-            <label for="inq-notes">Key Requirements (Optional)</label>
-            <textarea id="inq-notes" rows="2" placeholder="e.g. AutoCAD layout + glass cabins + custom workstations"></textarea>
-          </div>
+          <details class="optional-scope">
+            <summary>Optional: add approximate area &amp; target timeline</summary>
+            <div class="form-grid-two optional-scope-body">
+              <div class="form-field">
+                <label for="inq-area">Approximate area / scale</label>
+                <input id="inq-area" name="area" type="text" placeholder="e.g. 4,200 sft or 12 rooms" />
+              </div>
+              <div class="form-field">
+                <label for="inq-timeline">Target timeline</label>
+                <select id="inq-timeline" name="timeline">
+                  <option value="1 – 2 Months">1 – 2 Months</option>
+                  <option value="2 – 3 Months">2 – 3 Months</option>
+                  <option value="Flexible / Planning Phase">Flexible / Planning Phase</option>
+                </select>
+              </div>
+            </div>
+          </details>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Send Email Brief ↗</button>
-            <button type="button" class="btn btn-outline" id="copy-brief-btn">Copy Brief Text</button>
+            <button type="submit" class="btn btn-primary">Send project inquiry</button>
+            <button type="button" class="link-underlined" id="copy-brief-btn">Copy inquiry text</button>
           </div>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -278,11 +376,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>JK Interiors — Jagdish K Bhadrecha</span>
-      <span class="footer-meta">Electronic City, Bengaluru · Institutional &amp; Commercial Interiors</span>
+      <span class="footer-meta">Electronic City, Bengaluru · Institutional &amp; Workplace Interiors</span>
     </div>
   </footer>
 
-  <!-- PROJECT CASE STUDY MODAL -->
+  <!-- PROJECT CASE STUDY LIGHTBOX MODAL -->
   <div
     class="modal-backdrop"
     id="project-modal"
@@ -294,8 +392,8 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
+          <span class="modal-sub" id="modal-meta">01 · Yelahanka</span>
           <h3 id="modal-title">Project Title</h3>
-          <div class="modal-sub" id="modal-meta">01 · Yelahanka</div>
         </div>
         <button type="button" class="icon-btn" id="close-project-modal" aria-label="Close case study">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -306,9 +404,9 @@
 
       <div class="modal-body">
         <div class="modal-stage">
-          <img id="modal-main-img" src="" alt="" />
+          <img id="modal-main-img" src="assets/projects/presidency-uni-hero.jpg" alt="Selected project preview" />
           <div class="modal-caption">
-            <span class="caption-badge" id="modal-img-type">Photo</span>
+            <span class="caption-type" id="modal-img-type">Photo</span>
             <span id="modal-img-label"></span>
           </div>
         </div>
@@ -321,7 +419,7 @@
             <p class="modal-address" id="modal-address"></p>
           </div>
           <div>
-            <h4 class="modal-subhead">Delivered Spaces &amp; Scope</h4>
+            <h4 class="modal-subhead">Delivered spaces &amp; scope</h4>
             <ul class="modal-spaces" id="modal-spaces"></ul>
           </div>
         </div>
@@ -329,7 +427,6 @@
     </div>
   </div>
 
-  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/data.js"></script>

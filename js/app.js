@@ -4,7 +4,10 @@
 
   const state = {
     activeCategory: "all",
-    lastFocused: null
+    lastFocused: null,
+    activeProject: null,
+    activeGalleryIndex: 0,
+    featuredMode: "photo"
   };
 
   let toastTimer = null;
@@ -23,56 +26,14 @@
     }, 2200);
   }
 
-  /* ---------- HERO METRICS & FEATURED TOGGLE ---------- */
-  function renderHeroMetrics() {
-    const container = document.getElementById("hero-metrics");
-    if (!container) return;
-    container.innerHTML = data.metrics
-      .map(
-        (m) => `
-      <div>
-        <div class="metric-val">${m.value}</div>
-        <div class="metric-lbl">${m.label}</div>
-      </div>
-    `
-      )
-      .join("");
+  function triggerImageTransition(img) {
+    if (!img) return;
+    img.classList.remove("is-switching");
+    void img.offsetWidth;
+    img.classList.add("is-switching");
   }
 
-  function initHeroShowcase() {
-    const first = data.projects[0];
-    if (!first) return;
-    const img = document.getElementById("hero-showcase-img");
-    const btnPhoto = document.getElementById("hero-view-photo");
-    const btnCad = document.getElementById("hero-view-cad");
-    const btnCase = document.getElementById("hero-open-case");
-
-    if (btnPhoto && btnCad && img) {
-      btnPhoto.addEventListener("click", () => {
-        img.src = first.heroPhoto;
-        img.style.objectFit = "cover";
-        img.style.background = "";
-        btnPhoto.classList.add("active");
-        btnPhoto.setAttribute("aria-pressed", "true");
-        btnCad.classList.remove("active");
-        btnCad.setAttribute("aria-pressed", "false");
-      });
-
-      btnCad.addEventListener("click", () => {
-        img.src = first.heroCad;
-        img.style.objectFit = "contain";
-        img.style.background = "#ffffff";
-        btnCad.classList.add("active");
-        btnCad.setAttribute("aria-pressed", "true");
-        btnPhoto.classList.remove("active");
-        btnPhoto.setAttribute("aria-pressed", "false");
-      });
-    }
-
-    btnCase?.addEventListener("click", () => openProjectModal(first));
-  }
-
-  /* ---------- PROJECTS FILTER & GRID ---------- */
+  /* ---------- SECTOR FILTER TABS ---------- */
   function renderFilters() {
     const wrap = document.getElementById("project-filters");
     if (!wrap) return;
@@ -87,74 +48,169 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.role = "tab";
-      btn.className = `filter-pill${state.activeCategory === cat.id ? " active" : ""}`;
+      btn.className = `filter-tab${state.activeCategory === cat.id ? " active" : ""}`;
       btn.setAttribute("aria-selected", String(state.activeCategory === cat.id));
       btn.textContent = `${cat.label} (${count})`;
       btn.addEventListener("click", () => {
+        if (state.activeCategory === cat.id) return;
         state.activeCategory = cat.id;
         renderFilters();
-        renderProjects();
+        renderProjects(true);
       });
       wrap.appendChild(btn);
     });
   }
 
-  function renderProjects() {
+  /* ---------- ASYMMETRICAL EDITORIAL PROJECT SHOWCASE ---------- */
+  function getLayoutVariant(index, total) {
+    if (total === 1) return "is-lead";
+    if (index === 0) return "is-lead";
+    if (index === 1) return "is-wide";
+    if (index === 2) return "is-compact";
+    return "is-full";
+  }
+
+  function renderProjects(animate = false) {
     const grid = document.getElementById("projects-grid");
     if (!grid) return;
+
     const filtered = data.projects.filter(
       (p) => state.activeCategory === "all" || p.category === state.activeCategory
     );
 
     grid.innerHTML = "";
-    filtered.forEach((proj) => {
-      const card = document.createElement("article");
-      card.className = "project-card";
+    if (animate) {
+      grid.classList.remove("is-updating");
+      void grid.offsetWidth;
+      grid.classList.add("is-updating");
+    }
 
-      const shortSpaces = proj.spaces.slice(0, 3).map((s) => s.split("—")[0].trim());
+    filtered.forEach((proj, idx) => {
+      const entry = document.createElement("article");
+      const variant = getLayoutVariant(idx, filtered.length);
+      entry.className = `project-entry ${variant}`;
 
-      card.innerHTML = `
-        <div class="project-media">
-          <img src="${proj.heroPhoto}" alt="${proj.title} interior" loading="lazy" />
-          <span class="project-badge">${proj.number} · ${proj.duration}</span>
+      entry.innerHTML = `
+        <div class="project-visual" role="button" tabindex="0" aria-label="View ${proj.title} project">
+          <img src="${proj.heroPhoto}" alt="${proj.title}, ${proj.location} interior executed by JK Interiors" loading="lazy" />
         </div>
-        <div class="project-body">
-          <h3 class="project-title">${proj.title}</h3>
-          <div class="project-meta">${proj.location} · ${proj.area}</div>
+        <div class="project-content">
+          <div class="project-kicker">${proj.number} · ${proj.categoryLabel} · ${proj.location}</div>
+          <h3 class="project-title">
+            <button type="button" class="project-title-btn">${proj.title}</button>
+          </h3>
           <p class="project-summary">${proj.summary}</p>
-          <div class="project-spaces-preview">
-            ${shortSpaces.map((s) => `<span class="space-chip">${s}</span>`).join("")}
-          </div>
-          <div class="project-foot">
-            <span>${proj.gallery.length} photos &amp; CAD plans</span>
-            <button type="button" class="text-action">Open Case Study →</button>
+          <div class="project-actions">
+            <button type="button" class="link-underlined project-view-btn">
+              View project →
+            </button>
           </div>
         </div>
       `;
 
-      card.querySelector(".text-action").addEventListener("click", () => openProjectModal(proj));
-      card.querySelector(".project-media").addEventListener("click", () => openProjectModal(proj));
-      card.querySelector(".project-media").style.cursor = "pointer";
-      grid.appendChild(card);
+      const visual = entry.querySelector(".project-visual");
+      const titleBtn = entry.querySelector(".project-title-btn");
+      const viewBtn = entry.querySelector(".project-view-btn");
+
+      visual.addEventListener("click", () => openProjectModal(proj, 0, visual));
+      visual.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(proj, 0, visual);
+        }
+      });
+      titleBtn.addEventListener("click", () => openProjectModal(proj, 0, titleBtn));
+      viewBtn.addEventListener("click", () => openProjectModal(proj, 0, viewBtn));
+
+      grid.appendChild(entry);
     });
   }
 
-  /* ---------- BLUEPRINTS & EDUCATION ---------- */
+  /* ---------- FEATURED CASE STUDY SWITCH (FINISHED SPACE / FLOOR PLAN) ---------- */
+  function initFeaturedCaseStudy() {
+    const btnPhoto = document.getElementById("case-btn-photo");
+    const btnPlan = document.getElementById("case-btn-plan");
+    const enlargeBtn = document.getElementById("case-enlarge-btn");
+    const stageTrigger = document.getElementById("case-stage-trigger");
+    const stageImg = document.getElementById("case-stage-img");
+    const captionTitle = document.getElementById("case-caption-title");
+    const captionSub = document.getElementById("case-caption-sub");
+    const openAllBtn = document.getElementById("featured-open-modal");
+
+    const views = {
+      photo: {
+        src: "assets/projects/presidency-uni-staffcabin-photo.jpg",
+        alt: "Presidency University 4,200 sft Staff Cabin Wing frosted glass corridor",
+        title: "Executed Corridor · 4,200 sft Staff Cabin Wing",
+        sub: "Frosted toughened glass & full-height laminate joinery",
+        isCad: false,
+        galleryIndex: 5
+      },
+      plan: {
+        src: "assets/projects/presidency-uni-staffcabin-cad.jpg",
+        alt: "AutoCAD floor plan for Presidency University 4,200 sft Staff Cabin Wing for 25+ professors",
+        title: "AutoCAD Layout · 25+ Professor Cabins",
+        sub: "Single-floor zoning & circulation plan (4,200 sft)",
+        isCad: true,
+        galleryIndex: 6
+      }
+    };
+
+    function setFeaturedMode(mode) {
+      if (!views[mode] || state.featuredMode === mode) return;
+      state.featuredMode = mode;
+      const v = views[mode];
+
+      btnPhoto?.classList.toggle("active", mode === "photo");
+      btnPhoto?.setAttribute("aria-pressed", String(mode === "photo"));
+      btnPlan?.classList.toggle("active", mode === "plan");
+      btnPlan?.setAttribute("aria-pressed", String(mode === "plan"));
+
+      if (stageImg) {
+        stageImg.src = v.src;
+        stageImg.alt = v.alt;
+        stageImg.classList.toggle("is-cad", v.isCad);
+        triggerImageTransition(stageImg);
+      }
+      if (captionTitle) captionTitle.textContent = v.title;
+      if (captionSub) captionSub.textContent = v.sub;
+    }
+
+    btnPhoto?.addEventListener("click", () => setFeaturedMode("photo"));
+    btnPlan?.addEventListener("click", () => setFeaturedMode("plan"));
+
+    const openFeaturedAtCurrent = (triggerEl) => {
+      const proj = data.projects[0];
+      if (!proj) return;
+      const idx = views[state.featuredMode]?.galleryIndex ?? 0;
+      openProjectModal(proj, idx, triggerEl);
+    };
+
+    enlargeBtn?.addEventListener("click", () => openFeaturedAtCurrent(enlargeBtn));
+    stageTrigger?.addEventListener("click", () => openFeaturedAtCurrent(stageTrigger));
+    stageTrigger?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openFeaturedAtCurrent(stageTrigger);
+      }
+    });
+    openAllBtn?.addEventListener("click", () => openProjectModal(data.projects[0], 0, openAllBtn));
+  }
+
+  /* ---------- TECHNICAL DRAWINGS, EDUCATION & CREDIBILITY ---------- */
   function renderBlueprints() {
     const grid = document.getElementById("blueprints-grid");
     if (!grid) return;
     grid.innerHTML = data.blueprints
       .map(
         (b) => `
-      <article class="blueprint-card">
-        <div class="blueprint-img-wrap">
+      <article class="drawing-item">
+        <div class="drawing-frame">
           <img src="${b.src}" alt="${b.title}" loading="lazy" />
         </div>
-        <div class="blueprint-body">
-          <h3>${b.title}</h3>
-          <div class="blueprint-meta">${b.meta}</div>
-          <p>${b.caption}</p>
-        </div>
+        <h3 class="drawing-title">${b.title}</h3>
+        <div class="drawing-meta">${b.meta}</div>
+        <p class="drawing-caption">${b.caption}</p>
       </article>
     `
       )
@@ -176,25 +232,59 @@
       .join("");
   }
 
+  function renderCredibilityRoster() {
+    const list = document.getElementById("credibility-roster");
+    if (!list) return;
+    list.innerHTML = data.projects
+      .map(
+        (p) => `
+      <li>
+        <div>
+          <span class="roster-name">${p.title}</span>
+          <span class="roster-loc">${p.location} · ${p.categoryLabel}</span>
+        </div>
+        <span class="roster-scale">${p.area} · ${p.duration}</span>
+      </li>
+    `
+      )
+      .join("");
+  }
+
   /* ---------- PROJECT CASE STUDY MODAL ---------- */
   const modal = document.getElementById("project-modal");
 
-  function setModalImage(item) {
+  function selectGalleryIndex(index, animate = true) {
+    const proj = state.activeProject;
+    if (!proj || !proj.gallery[index]) return;
+    state.activeGalleryIndex = index;
+    const item = proj.gallery[index];
+
     const img = document.getElementById("modal-main-img");
     const typeEl = document.getElementById("modal-img-type");
     const labelEl = document.getElementById("modal-img-label");
+
     if (img) {
       img.src = item.src;
       img.alt = item.label;
-      img.style.backgroundColor = item.type.includes("AutoCAD") ? "#ffffff" : "#1f1712";
+      img.style.backgroundColor = item.type.includes("AutoCAD") ? "#ffffff" : "#191917";
+      if (animate) triggerImageTransition(img);
     }
     if (typeEl) typeEl.textContent = item.type;
     if (labelEl) labelEl.textContent = item.label;
+
+    const thumbsEl = document.getElementById("modal-thumbs");
+    thumbsEl?.querySelectorAll(".thumb-btn").forEach((btn, i) => {
+      btn.classList.toggle("active", i === index);
+      btn.setAttribute("aria-current", i === index ? "true" : "false");
+    });
   }
 
-  function openProjectModal(proj) {
+  function openProjectModal(proj, initialIndex = 0, triggerEl = null) {
     if (!modal || !proj) return;
-    state.lastFocused = document.activeElement;
+    state.lastFocused = triggerEl || document.activeElement;
+    state.activeProject = proj;
+    const safeIdx = proj.gallery[initialIndex] ? initialIndex : 0;
+    state.activeGalleryIndex = safeIdx;
 
     document.getElementById("modal-title").textContent = proj.title;
     document.getElementById("modal-meta").textContent =
@@ -210,18 +300,15 @@
     proj.gallery.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `thumb-btn${idx === 0 ? " active" : ""}`;
+      btn.className = `thumb-btn${idx === safeIdx ? " active" : ""}`;
       btn.setAttribute("aria-label", item.label);
+      btn.setAttribute("aria-current", idx === safeIdx ? "true" : "false");
       btn.innerHTML = `<img src="${item.src}" alt="${item.label}" loading="lazy" />`;
-      btn.addEventListener("click", () => {
-        thumbsEl.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        setModalImage(item);
-      });
+      btn.addEventListener("click", () => selectGalleryIndex(idx, true));
       thumbsEl.appendChild(btn);
     });
 
-    if (proj.gallery[0]) setModalImage(proj.gallery[0]);
+    selectGalleryIndex(safeIdx, false);
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -235,26 +322,74 @@
     setTimeout(() => {
       modal.hidden = true;
       document.body.style.overflow = "";
-      state.lastFocused?.focus();
-    }, 200);
+      state.activeProject = null;
+      if (state.lastFocused && typeof state.lastFocused.focus === "function") {
+        state.lastFocused.focus();
+      }
+      state.lastFocused = null;
+    }, 220);
   }
 
-  /* ---------- INQUIRY BRIEF & INTERACTIONS ---------- */
+  /* ---------- INQUIRY FORM & INTERACTIONS ---------- */
   function buildInquiryText() {
+    const name = document.getElementById("inq-name")?.value.trim() || "Not specified";
+    const org = document.getElementById("inq-org")?.value.trim() || "Not specified";
+    const contact = document.getElementById("inq-contact")?.value.trim() || "Not specified";
+    const location = document.getElementById("inq-location")?.value.trim() || "Bengaluru";
     const type = document.getElementById("inq-type")?.value || "Interior Project";
-    const area = document.getElementById("inq-area")?.value.trim() || "TBD";
-    const timeline = document.getElementById("inq-timeline")?.value || "Flexible";
     const notes = document.getElementById("inq-notes")?.value.trim() || "Site visit & AutoCAD consultation";
-    return `Hello Jagdish (JK Interiors),\n\nSpace Type: ${type}\nApprox. Area / Scale: ${area}\nTarget Timeline: ${timeline}\nNotes: ${notes}\n`;
+    const area = document.getElementById("inq-area")?.value.trim();
+    const timeline = document.getElementById("inq-timeline")?.value;
+
+    let text =
+      `Hello Jagdish (JK Interiors),\n\n` +
+      `Name: ${name}\n` +
+      `Organisation: ${org}\n` +
+      `Contact: ${contact}\n` +
+      `Project Type: ${type}\n` +
+      `Location: ${location}\n`;
+
+    if (area) text += `Approximate Area / Scale: ${area}\n`;
+    if (timeline) text += `Target Timeline: ${timeline}\n`;
+    text += `Requirements: ${notes}\n`;
+
+    return text;
   }
 
   function initInteractions() {
+    const heroCaseBtn = document.getElementById("hero-open-case");
+    const heroPlateTrigger = document.getElementById("hero-plate-trigger");
+
+    heroCaseBtn?.addEventListener("click", () => {
+      if (data.projects[0]) openProjectModal(data.projects[0], 0, heroCaseBtn);
+    });
+    heroPlateTrigger?.addEventListener("click", () => {
+      if (data.projects[0]) openProjectModal(data.projects[0], 0, heroPlateTrigger);
+    });
+    heroPlateTrigger?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (data.projects[0]) openProjectModal(data.projects[0], 0, heroPlateTrigger);
+      }
+    });
+
     document.getElementById("close-project-modal")?.addEventListener("click", closeProjectModal);
     modal?.addEventListener("click", (e) => {
       if (e.target === modal) closeProjectModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeProjectModal();
+      if (modal && !modal.hidden) {
+        if (e.key === "Escape") closeProjectModal();
+        if (e.key === "ArrowRight" && state.activeProject) {
+          const next = (state.activeGalleryIndex + 1) % state.activeProject.gallery.length;
+          selectGalleryIndex(next, true);
+        }
+        if (e.key === "ArrowLeft" && state.activeProject) {
+          const len = state.activeProject.gallery.length;
+          const prev = (state.activeGalleryIndex - 1 + len) % len;
+          selectGalleryIndex(prev, true);
+        }
+      }
     });
 
     document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -272,14 +407,29 @@
       const txt = buildInquiryText();
       navigator.clipboard
         .writeText(txt)
-        .then(() => showToast("Project brief copied"))
+        .then(() => showToast("Project inquiry copied"))
         .catch(() => showToast("Copy failed"));
     });
 
     document.getElementById("inquiry-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      const name = document.getElementById("inq-name")?.value.trim();
+      const contact = document.getElementById("inq-contact")?.value.trim();
+      const status = document.getElementById("form-status");
+
+      if (!name || !contact) {
+        if (status) {
+          status.textContent = "Please enter your name and phone or email so we can reach you.";
+        }
+        (!name ? document.getElementById("inq-name") : document.getElementById("inq-contact"))?.focus();
+        return;
+      }
+
+      if (status) {
+        status.textContent = "Opening your email client with the project inquiry…";
+      }
       const body = encodeURIComponent(buildInquiryText());
-      const subject = encodeURIComponent("Interior Project Inquiry — JK Interiors");
+      const subject = encodeURIComponent(`Interior Project Inquiry — ${name}`);
       window.location.href = `mailto:${data.brand.email}?subject=${subject}&body=${body}`;
     });
 
@@ -300,11 +450,11 @@
     }
   }
 
-  renderHeroMetrics();
-  initHeroShowcase();
   renderFilters();
-  renderProjects();
+  renderProjects(false);
+  initFeaturedCaseStudy();
   renderBlueprints();
   renderEducation();
+  renderCredibilityRoster();
   initInteractions();
 })();

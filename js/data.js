@@ -23,8 +23,8 @@ window.JK_PORTFOLIO_DATA = {
   ],
 
   categories: [
-    { id: "all", label: "All Campuses" },
-    { id: "university", label: "University & College" },
+    { id: "all", label: "All" },
+    { id: "university", label: "Universities & Colleges" },
     { id: "school", label: "K-12 Schools" }
   ],
 
@@ -40,10 +40,10 @@ window.JK_PORTFOLIO_DATA = {
       area: "Multiple Floors (1,200–4,200+ sft)",
       duration: "2 Months",
       featured: true,
-      heroPhoto: "assets/projects/presidency-uni-hero.jpg",
+      heroPhoto: "assets/projects/presidency-uni-fblock-photo.jpg",
       heroCad: "assets/projects/presidency-uni-eblock-cad.jpg",
       summary:
-        "Comprehensive academic and executive interiors across E Block, F Block, L Block, a 4,200 sft single-floor Staff Cabin wing for 25+ professors, and stepped lecture halls for ~4,500 students.",
+        "Executive Dean suites, a single-floor faculty wing, and stepped lecture halls across three academic blocks.",
       spaces: [
         "E Block — Workstations, Associate Dean & Discussion Room (2 Months)",
         "F Block — Dean of Engineering Suite & 1st/2nd Floor Cabins (2 Months)",
@@ -108,7 +108,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/gig-computer-lab.jpg",
       heroCad: "assets/projects/gig-library-wide.jpg",
       summary:
-        "Vibrant K-12 learning environments featuring custom-height Art Room tables, a fraction-cube Math Lab, dual-row Computer Lab, natural-light Library, and IQ Smart Panel classrooms.",
+        "Custom K-12 learning spaces including multi-height Art Room tables, Math & Computer Labs, Library, and smart classrooms.",
       spaces: [
         "Art Room — Custom-height tables for short and tall students",
         "Math Lab — Interactive orange fraction cubes & geometric accent walls",
@@ -163,7 +163,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/presidency-school-principal.jpg",
       heroCad: "assets/projects/presidency-school-staffroom-cad.jpg",
       summary:
-        "Full school fit-out with grade-specific desks (1st–2nd, 3rd–5th, 6th–10th), 4-row Computer Lab, dark walnut Principal Cabin, and elevation-planned Staffroom.",
+        "Full school fit-out with grade-calibrated classrooms, a 4-row Computer Lab, Principal Cabin, and Staffroom.",
       spaces: [
         "Classrooms — Ergonomic bench sizing across Grades 1–2, 3–5 & 6–10",
         "Computer Lab — 4-row CAD layout & full hardware benching",
@@ -222,7 +222,7 @@ window.JK_PORTFOLIO_DATA = {
       heroPhoto: "assets/projects/presidency-jr-hero.jpg",
       heroCad: "assets/projects/presidency-jr-reception.jpg",
       summary:
-        "Modern administrative & admissions block featuring frameless glass counseling enclosures, warm wood-laminate illuminated soffits, reception desk, and staff bays.",
+        "Admissions and administrative block with frameless glass counseling rooms, illuminated wood soffits, and reception lounge.",
       spaces: [
         "Admissions & Counseling — Frameless glass meeting enclosure",
         "Reception Area — Wood-laminate bulkhead with recessed lighting",
